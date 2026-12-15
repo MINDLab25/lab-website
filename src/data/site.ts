@@ -20,7 +20,7 @@ export const lab = {
   seoDescription:
     "The Machine Intelligence and Data (MIND) Lab at Boise State University researches trustworthy AI, human–AI collaboration, and multimodal LLMs, led by Dr. Xinyi Zhou.",
   description:
-    "Hello! This is the Machine Intelligence and Data Lab (MIND Lab) in the Computer Science Department at Boise State University. Our research centers on machine learning and foundation models for social impact, integrating data- and human-centric methods to pursue intelligent futures for people.",
+    "Hello! This is the Machine Intelligence and Data Lab (MIND Lab) in the Computer Science Department at Boise State University. Our research advances machine learning and foundation models through data- and human-centric approaches for social impact.",
   joinDescription: [
     "We welcome self-motivated doctoral, master's, and undergraduate students who are passionate about AI, data science, and human-centered computing.",
     "Please briefly tell us about yourself, your interests, and how your background aligns with our work, and send us your transcript and CV/resume.",
@@ -69,7 +69,12 @@ export const researchAreas = [
     description:
       "AI, especially generative AI, is increasingly used by millions to billions of people and is shaping high-stakes decisions, making trust and safety central concerns. We develop methods to evaluate these systems and make them more factually accurate, explainable, accountable, robust to manipulation, aligned with human values, and less biased or harmful across groups.",
     icon: "🛡️",
-    memberIds: ["xinyi-zhou", "anh-bui"],
+    memberIds: [
+      "xinyi-zhou",
+      "stephanie-grim",
+      "tassen-raihan-trima",
+      "rakeb-abraham-jebessa",
+    ],
   },
   {
     id: "human-ai-collaboration",
@@ -77,8 +82,16 @@ export const researchAreas = [
     description:
       "Human and artificial intelligence are complementary, each offering distinct strengths. We study these differences and develop tools and systems that enable humans and AI to work together synergistically.",
     icon: "🤝",
-    memberIds: ["xinyi-zhou", "benjamin-lee-peterson", "prabal-shrestha"],
+    memberIds: ["xinyi-zhou", "prabal-shrestha", "benjamin-lee-peterson"],
   },
+  // Hidden until the content doc has a description for it — uncomment to show the card.
+  // {
+  //   id: "ai-agents",
+  //   title: "AI agents",
+  //   description: "",
+  //   icon: "🤖",
+  //   memberIds: ["xinyi-zhou", "stephanie-grim", "tassen-raihan-trima"],
+  // },
   {
     id: "multimodality",
     title: "Multimodality",
@@ -93,7 +106,7 @@ export const researchAreas = [
     description:
       "We develop use-inspired AI for high-stakes domains, with a special focus on improving workplaces, healthcare, and education.",
     icon: "🎯",
-    memberIds: ["xinyi-zhou", "stephanie-grim", "benjamin-lee-peterson"],
+    memberIds: ["xinyi-zhou", "stephanie-grim", "rakeb-abraham-jebessa"],
   },
 ];
 
@@ -150,6 +163,7 @@ export const team: TeamMember[] = [
     interests: [
       "Trust and Safety",
       "Human–AI Collaboration",
+      "AI agents",
       "Multimodality",
       "Future of Work, Health, and Education",
     ],
@@ -223,9 +237,36 @@ Ben's work connects research, teaching, and service around a common thread: how 
     },
     joinYear: 2026,
   },
+  {
+    id: "rakeb-abraham-jebessa",
+    name: "Rakeb Abraham Jebessa",
+    role: "ms",
+    title: "Master Student",
+    photo: "rakeb_jebessa.jpg",
+    bio: "Rakeb Abraham Jebessa is an M.S. Data Science student at Boise State University with a background in Computer Science from the College of Idaho. She is interested in exploring how humans and AI systems can collaborate to address real-world challenges, particularly in healthcare and education. Her current research involvement includes reproducibility studies and evaluating the factuality and reliability of AI-generated outputs, with an interest in understanding human behavior and decision-making in AI-driven environments.",
+    interests: ["Trust and Safety", "Future of Work, Health, and Education"],
+    links: {
+      email: "rakebabrahamjebe112@u.boisestate.edu",
+    },
+    joinYear: 2026,
+  },
 
   // ── Undergraduate Researchers ───────────────────────────
-  // TODO: replace with real lab members
+  {
+    id: "tassen-raihan-trima",
+    name: "Tassen Raihan Trima",
+    role: "undergrad",
+    title: "Undergraduate Student",
+    photo: "tassen.png",
+    bio: "Tassen is an undergraduate student majoring in Computer Science with an emphasis in Machine Learning at Boise State University and is a member of the Honors College. Her current research focuses on memory mechanisms and evaluation of large language models (LLMs). She is interested in understanding how AI systems retain, retrieve, and use contextual information to ensure safe and reliable assistance. Outside of research, she enjoys creative writing and classical dance.",
+    interests: ["Trust and Safety", "AI agents"],
+    links: {
+      email: "tassenraihantrim@u.boisestate.edu",
+      github: "https://github.com/tassenraihantrima",
+      linkedin: "https://www.linkedin.com/in/tassen-raihan-trima-9995aa1b9/",
+    },
+    joinYear: 2026,
+  },
   // {
   //   id: "undergrad-placeholder-1",
   //   name: "Undergraduate Researcher (Coming Soon)",
@@ -299,6 +340,8 @@ export interface Publication {
     pdf?: string;
     code?: string;
     artt?: string;
+    /** Project website */
+    website?: string;
     slides?: string;
     poster?: string;
     demo?: string;
@@ -312,6 +355,88 @@ export interface Publication {
 }
 
 export const publications: Publication[] = [
+  // ── Preprints ───────────────────────────────────────────
+  // Pinned above everything else, shown in the order they are listed here.
+  {
+    id: "correcting-misinformation-llm-2024",
+    title:
+      "Customized large language models can outperform Community Notes in correcting misinformation",
+    authors: ["Xinyi Zhou", "Ashish Sharma", "Amy X Zhang", "Tim Althoff"],
+    venue: "arXiv preprint (minor revision @ PNAS Nexus)",
+    year: 2024,
+    type: "preprint",
+    abstract:
+      "Addressing misinformation in real-world settings is challenging: content is often multimodal; factuality judgments are nuanced and context-dependent; new events emerge rapidly across domains; corrections must be timely, trustworthy, and politically impartial; and multidimensional, multistakeholder frameworks remain lacking. Crowdsourced fact-checking systems such as Community Notes have gained broad adoption, but timely, scalable coverage remains difficult. We introduce MUSE, which augments large language models (LLMs) with trust-aware retrieval of up-to-date evidence and task-specific multimodal reasoning. Given a piece of content, MUSE identifies whether and which parts may be false or misleading and provides explanations grounded in credible references. We also develop an evaluation framework that assesses expert-rated response quality—including identification accuracy, explanation factuality, and the relevance and credibility of supporting references—as well as user perceptions. Across social media posts spanning modalities, domains, political leanings, misinformation tactics, and popularity, MUSE consistently produces high-quality responses, including for content not previously fact-checked online, and outperforms even highly rated Community Notes by 29%. It also improves participants’ recognition of misinformation by 10%. Our work establishes a general methodological and evaluative framework for timely, scalable, and trustworthy correction of misinformation.",
+    links: {
+      pdf: "https://arxiv.org/pdf/2403.11169",
+      code: "https://github.com/Social-Futures-Lab/MUSE",
+      artt: "https://artt.discourselabs.org/post/how-were-adding-ai-to-the-artt-tool",
+    },
+    bibtex: `@misc{zhou2026correctingmisinformationsocialmedia,
+      title={Correcting misinformation on social media with a large language model},
+      author={Xinyi Zhou and Ashish Sharma and Amy X. Zhang and Tim Althoff}, 
+      year={2026},
+      eprint={2403.11169},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2403.11169},
+}`,
+    featured: true,
+  },
+  {
+    id: "pitch-proactive-agents-timing-2026",
+    title:
+      "When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat",
+    authors: [
+      "Ruotong Wang",
+      "Brian S. Yu",
+      "Xinyi Zhou",
+      "Joseph Chee Chang",
+      "Pao Siangliulue",
+      "Jonathan Bragg",
+      "Liwei Jiang",
+      "Amy X Zhang",
+    ],
+    venue: "arXiv preprint",
+    year: 2026,
+    type: "preprint",
+    abstract:
+      "Proactive agents can support group collaboration by surfacing useful information without waiting to be asked, but even relevant contributions can be disruptive if poorly timed. In this work, we isolate the timing question: given a fixed candidate contribution such as a clarification or relevant fact, when should an AI agent chime in? We introduce PITCH (Proactive Intervention Timing in CHat), to our knowledge the first benchmark with large-scale human judgments of proactive agent timing collected from participants in the same unscripted multi-party conversations they took part in. To collect high-quality judgments, we design a novel interface in which 2-4 people chat synchronously, author candidate AI contribution messages, place their own and others' contributions into the chat history, and then deliberate as a group about the best placement for each message. PITCH contains 384 candidate contributions and 1,091 judgments, each marking an ideal turn, an acceptable window, or that a contribution should not appear, from 89 participants engaged in 35 conversations. Evaluating 15 models across 28 configurations, we find that while models can place contributions well when given the entire conversation history, they systematically chime in too early when asked to decide live as the conversation unfolds: best-turn accuracy falls from 57.8% to 19.0%, with nearly half of placements occurring before every participant's acceptable window. In comparison, lay humans deciding live are more accurate (23.7% vs 19.0%), and fewer of their placements are premature (39.7% vs 46.4%). Model reasoning traces show that 93% of intervention justifications cite relevance, while almost none consider waiting. By providing a human-grounded benchmark, our work reveals gaps in agents' ability to integrate into group settings and points towards proactive agents that can reason explicitly about appropriate timing.",
+    links: {
+      pdf: "https://arxiv.org/pdf/2610.25896",
+      website: "https://ruotongw.github.io/PITCH-website/",
+    },
+    bibtex: `@misc{wang2026whenshouldaichimein,
+      title={When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat},
+      author={Ruotong Wang and Brian S. Yu and Xinyi Zhou and Joseph Chee Chang and Pao Siangliulue and Jonathan Bragg and Liwei Jiang and Amy X. Zhang},
+      year={2026},
+      eprint={2610.25896},
+      archivePrefix={arXiv},
+      url={https://arxiv.org/abs/2610.25896},
+}`,
+    featured: true,
+  },
+
+  // ── 2027 ────────────────────────────────────────────────
+  {
+    id: "llm-assisted-social-computing-wsdm-2027",
+    title:
+      "LLM-Assisted Social Computing: Foundations, Methods, and Challenges",
+    authors: [
+      "Bohan Jiang",
+      "Chengshuai Zhao",
+      "Dawei Li",
+      "Xinyi Zhou",
+      "Huan Liu",
+    ],
+    venue: "WSDM 2027 Tutorials",
+    year: 2027,
+    type: "conference",
+    abstract: "", // none yet — the Abstract button is hidden while this is empty
+    links: {},
+    featured: true,
+  },
+
   // ── 2026 ────────────────────────────────────────────────
   {
     id: "multimodal-llms-synthetic-participants-2026",
@@ -416,33 +541,6 @@ export const publications: Publication[] = [
     featured: true,
   },
 
-  // ── 2024 ────────────────────────────────────────────────
-  {
-    id: "correcting-misinformation-llm-2024",
-    title:
-      "Customized large language models can outperform Community Notes in correcting misinformation",
-    authors: ["Xinyi Zhou", "Ashish Sharma", "Amy X Zhang", "Tim Althoff"],
-    venue: "arXiv preprint",
-    year: 2024,
-    type: "preprint",
-    abstract:
-      "Addressing misinformation in real-world settings is challenging: content is often multimodal; factuality judgments are nuanced and context-dependent; new events emerge rapidly across domains; corrections must be timely, trustworthy, and politically impartial; and multidimensional, multistakeholder frameworks remain lacking. Crowdsourced fact-checking systems such as Community Notes have gained broad adoption, but timely, scalable coverage remains difficult. We introduce MUSE, which augments large language models (LLMs) with trust-aware retrieval of up-to-date evidence and task-specific multimodal reasoning. Given a piece of content, MUSE identifies whether and which parts may be false or misleading and provides explanations grounded in credible references. We also develop an evaluation framework that assesses expert-rated response quality—including identification accuracy, explanation factuality, and the relevance and credibility of supporting references—as well as user perceptions. Across social media posts spanning modalities, domains, political leanings, misinformation tactics, and popularity, MUSE consistently produces high-quality responses, including for content not previously fact-checked online, and outperforms even highly rated Community Notes by 29%. It also improves participants’ recognition of misinformation by 10%. Our work establishes a general methodological and evaluative framework for timely, scalable, and trustworthy correction of misinformation.",
-    links: {
-      pdf: "https://arxiv.org/pdf/2403.11169",
-      code: "https://github.com/Social-Futures-Lab/MUSE",
-      artt: "https://artt.discourselabs.org/post/how-were-adding-ai-to-the-artt-tool",
-    },
-    bibtex: `@misc{zhou2026correctingmisinformationsocialmedia,
-      title={Correcting misinformation on social media with a large language model},
-      author={Xinyi Zhou and Ashish Sharma and Amy X. Zhang and Tim Althoff}, 
-      year={2026},
-      eprint={2403.11169},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2403.11169},
-}`,
-    featured: true,
-  },
 ];
 
 // ──────────────────────────────────────────────────────────
@@ -463,6 +561,31 @@ export interface NewsItem {
 }
 
 export const news: NewsItem[] = [
+  {
+    id: "prabal-thesis-proposal-2026",
+    date: "2026-12-10",
+    type: "event",
+    title: "Prabal Successfully Defends His Thesis Proposal",
+    description:
+      "Congratulations to Prabal on successfully defending his thesis proposal on LLM social simulation.",
+  },
+  {
+    id: "tassen-ursca-scholarship-2026",
+    date: "2026-12-04",
+    type: "award",
+    title: "Tassen Received the URSCA Scholarship",
+    description:
+      "Congratulations to Tassen on receiving the URSCA Scholarship to support her research on agent memory!",
+  },
+  {
+    id: "xinyi-ieee-bigdata-new-faculty-2026",
+    date: "2026-11-13",
+    type: "award",
+    title: "Xinyi Selected for New Faculty Highlights at IEEE BigData 2026",
+    description:
+      "Congratulations to Xinyi on being selected to speak in the New Faculty Highlights session at IEEE BigData 2026! Her talk will explore AI that informs and is informed by people.",
+    link: "https://www.linkedin.com/posts/xyzhou59_honored-and-grateful-to-be-part-of-this-fantastic-share-7535801680852922368-SiF-/",
+  },
   {
     id: "welcome-stephanie-2026",
     date: "2026-08-25",

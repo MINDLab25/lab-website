@@ -3,11 +3,13 @@ import SectionHeading from '@/components/SectionHeading'
 import CiteButton from '@/components/CiteButton'
 import { pubTypeBadgeClass, pubTypeLabel } from '@/lib/constants'
 
-const sortedPubs = [...publications].sort((a, b) => {
-  if (a.type === 'preprint' && b.type !== 'preprint') return -1
-  if (b.type === 'preprint' && a.type !== 'preprint') return 1
-  return b.year - a.year // stable sort: same-year papers keep their site.ts order
-})
+// Preprints are pinned first in their site.ts order; the rest go newest year first.
+const sortedPubs = [
+  ...publications.filter((p) => p.type === 'preprint'),
+  ...publications
+    .filter((p) => p.type !== 'preprint')
+    .sort((a, b) => b.year - a.year), // stable sort: same-year papers keep their site.ts order
+]
 
 export default function PublicationsSection({
   expandedId,
@@ -46,8 +48,9 @@ export default function PublicationsSection({
 
                     <p className="text-xs text-ink-faint italic mb-2.5">{pub.venue}</p>
 
-                    {isExpanded && (
-                      <p className="mb-3 text-sm text-ink-secondary leading-relaxed border-l-2 border-surface-border pl-3">
+                    {/* Always rendered (hidden when collapsed) so search engines can read it */}
+                    {pub.abstract && (
+                      <p hidden={!isExpanded} className="mb-3 text-sm text-ink-secondary leading-relaxed border-l-2 border-surface-border pl-3">
                         {pub.abstract}
                       </p>
                     )}
@@ -80,6 +83,15 @@ export default function PublicationsSection({
                           ARTT
                         </a>
                       )}
+                      {pub.links.website && (
+                        <a href={pub.links.website} target="_blank" rel="noreferrer"
+                          className="flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink transition-colors">
+                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                          </svg>
+                          Website
+                        </a>
+                      )}
                       {pub.links.demo && (
                         <a href={pub.links.demo} target="_blank" rel="noreferrer"
                           className="flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink transition-colors">
@@ -109,12 +121,14 @@ export default function PublicationsSection({
                         </a>
                       )}
                       <CiteButton bibtex={pub.bibtex} />
-                      <button
-                        onClick={() => onToggle(pub.id)}
-                        className="ml-auto text-xs font-medium text-ink-faint hover:text-ink transition-colors"
-                      >
-                        {isExpanded ? 'Hide abstract' : 'Abstract'}
-                      </button>
+                      {pub.abstract && (
+                        <button
+                          onClick={() => onToggle(pub.id)}
+                          className="ml-auto text-xs font-medium text-ink-faint hover:text-ink transition-colors"
+                        >
+                          {isExpanded ? 'Hide abstract' : 'Abstract'}
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>

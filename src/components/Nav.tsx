@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import ThemeToggle from '@/components/ThemeToggle'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
@@ -19,6 +20,8 @@ export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  // The section anchors only exist on the home page; from any other route, link back to it.
+  const home = usePathname() === '/' ? '' : `${basePath}/`
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,7 +58,7 @@ export default function Nav() {
     >
       <nav className="container-wide flex items-center justify-between h-16">
         {/* Logo — scrolls to top */}
-        <a href="#" className="flex items-center shrink-0">
+        <a href={home || '#'} className="flex items-center shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`${basePath}/images/mindlab-logo-horizontal.png`}
@@ -78,7 +81,7 @@ export default function Nav() {
             return (
               <a
                 key={href}
-                href={href}
+                href={home + href}
                 className={`relative px-3 py-1.5 text-sm font-medium rounded-md transition-colors cursor-pointer ${
                   isActive
                     ? 'text-ink'
@@ -125,7 +128,7 @@ export default function Nav() {
             return (
               <a
                 key={href}
-                href={href}
+                href={home + href}
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                   isActive

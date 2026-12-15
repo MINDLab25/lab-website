@@ -28,6 +28,8 @@ export default function Avatar({
       <img
         src={`${basePath}/images/team/${photo}`}
         alt={name}
+        loading="lazy"
+        decoding="async"
         className={`${dim} rounded-full object-cover shrink-0 border-2 border-surface-border`}
         style={photoPosition ? { objectPosition: photoPosition } : undefined}
       />

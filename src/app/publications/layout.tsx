@@ -15,7 +15,7 @@ const jsonLd = {
     headline: pub.title,
     author: pub.authors.map((name) => ({ '@type': 'Person', name })),
     datePublished: String(pub.year),
-    abstract: pub.abstract,
+    ...(pub.abstract && { abstract: pub.abstract }),
     ...(pub.links.pdf && { url: pub.links.pdf }),
   })),
 }

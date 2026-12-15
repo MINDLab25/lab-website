@@ -1,6 +1,14 @@
+import Link from 'next/link'
 import { lab } from '@/data/site'
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
+// Plain links to the standalone pages, so search engines can find them from the home page
+const pageLinks = [
+  { href: '/news/', label: 'News' },
+  { href: '/publications/', label: 'Publications' },
+  { href: '/team/', label: 'Team' },
+]
 
 export default function JoinSection() {
   return (
@@ -37,7 +45,15 @@ export default function JoinSection() {
           <p>{lab.address}</p>
         </div>
 
-        <p className="mt-10 text-xs text-ink-faint">
+        <nav aria-label="Pages" className="mt-10 flex justify-center gap-5 text-sm">
+          {pageLinks.map(({ href, label }) => (
+            <Link key={href} href={href} className="text-ink-muted hover:text-ink transition-colors">
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <p className="mt-4 text-xs text-ink-faint">
           &copy; {new Date().getFullYear()} MIND Lab
           {process.env.NEXT_PUBLIC_BUILD_DATE && (
             <> &middot; Last updated {process.env.NEXT_PUBLIC_BUILD_DATE}</>

@@ -20,18 +20,22 @@ export default function ResearchSection() {
                 <h3 className="font-semibold text-ink mb-1.5">{area.title}</h3>
                 <p className="text-sm text-ink-muted leading-relaxed flex-1">{area.description}</p>
                 {areaMembers.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-surface-border flex flex-wrap items-center gap-y-1.5">
-                    {areaMembers.map((member, i) => (
-                      <span key={member.id} className="inline-flex items-center">
-                        {i > 0 && <span className="text-ink-faint mx-2">·</span>}
-                        <a
-                          href={`#member-${member.id}`}
-                          className="text-xs text-ink-muted hover:text-brand-purple transition-colors"
-                        >
-                          {member.name}
-                        </a>
-                      </span>
-                    ))}
+                  // Every name carries a leading dot in a fixed-width slot; the row is pulled left by
+                  // that width and clipped, so the dot at the start of each line (wrapped or not) is hidden.
+                  <div className="mt-4 pt-4 border-t border-surface-border overflow-hidden">
+                    <div className="-ml-5 flex flex-wrap items-center gap-y-1.5">
+                      {areaMembers.map((member) => (
+                        <span key={member.id} className="inline-flex items-center">
+                          <span aria-hidden="true" className="w-5 text-center text-ink-faint">·</span>
+                          <a
+                            href={`#member-${member.id}`}
+                            className="text-xs text-ink-muted hover:text-brand-purple transition-colors"
+                          >
+                            {member.name}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>

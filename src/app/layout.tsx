@@ -3,7 +3,7 @@ import Script from 'next/script'
 import './globals.css'
 import Nav from '@/components/Nav'
 import JsonLd from '@/components/JsonLd'
-import { lab } from '@/data/site'
+import { lab, team } from '@/data/site'
 import { pageMetadata, siteTitle, titleSuffix } from '@/lib/seo'
 
 export const metadata: Metadata = {
@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   twitter: { card: 'summary' },
   verification: { google: 'IrWe-Bwi06Qiy0zm_LLlQfnRm0gv9PDeuL_R_geudSU' },
 }
+
+const pi = team.find((m) => m.role === 'pi')
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -53,6 +55,16 @@ const jsonLd = {
         url: 'https://www.boisestate.edu/',
       },
       sameAs: [lab.github, lab.twitter, lab.linkedin, lab.googleScholar].filter(Boolean),
+      // Ties the lab to its PI, so searches for the PI's name surface the lab
+      ...(pi && {
+        member: {
+          '@type': 'Person',
+          name: pi.name,
+          jobTitle: pi.title,
+          ...(pi.links.website && { url: pi.links.website }),
+          sameAs: [pi.links.googleScholar, pi.links.github, pi.links.linkedin, pi.links.twitter].filter(Boolean),
+        },
+      }),
     },
     {
       '@type': 'WebSite',

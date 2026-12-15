@@ -51,9 +51,9 @@ function PublicationCard({
           {/* Venue */}
           <p className="text-xs text-ink-faint mt-1 italic">{pub.venue}</p>
 
-          {/* Abstract (expandable) */}
-          {isExpanded && (
-            <p className="mt-3 text-sm text-ink-secondary leading-relaxed border-l-2 border-surface-border pl-3">
+          {/* Abstract (expandable) — always rendered, hidden when collapsed, so search engines can read it */}
+          {pub.abstract && (
+            <p hidden={!isExpanded} className="mt-3 text-sm text-ink-secondary leading-relaxed border-l-2 border-surface-border pl-3">
               {pub.abstract}
             </p>
           )}
@@ -96,6 +96,16 @@ function PublicationCard({
                 ARTT
               </a>
             )}
+            {pub.links.website && (
+              <a
+                href={pub.links.website}
+                target="_blank"
+                rel="noreferrer"
+                className="text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+              >
+                Website
+              </a>
+            )}
             {pub.links.demo && (
               <a
                 href={pub.links.demo}
@@ -127,12 +137,14 @@ function PublicationCard({
               </a>
             )}
             <CiteButton bibtex={pub.bibtex} />
-            <button
-              onClick={onToggle}
-              className="text-xs font-medium text-ink-faint hover:text-ink transition-colors ml-auto"
-            >
-              {isExpanded ? 'Hide abstract' : 'Abstract'}
-            </button>
+            {pub.abstract && (
+              <button
+                onClick={onToggle}
+                className="text-xs font-medium text-ink-faint hover:text-ink transition-colors ml-auto"
+              >
+                {isExpanded ? 'Hide abstract' : 'Abstract'}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -155,12 +167,11 @@ export default function PublicationsPage() {
     return publications
       .filter((p) => yearFilter === 'all' || p.year === yearFilter)
       .filter((p) => typeFilter === 'all' || p.type === typeFilter)
-      .sort((a, b) => b.year - a.year) // stable sort: same-year papers keep their site.ts order
-  }, [yearFilter, typeFilter])
+  }, [yearFilter, typeFilter]) // kept in site.ts order; the year groups below do the sorting
 
   // Preprints ignore the year/date and are pinned above the year-grouped
-  // sections, but only when browsing all years (a year filter is a more
-  // specific request than the pin).
+  // sections in their site.ts order, but only when browsing all years (a
+  // year filter is a more specific request than the pin).
   const pinnedPreprints = yearFilter === 'all' ? filtered.filter((p) => p.type === 'preprint') : []
   const dated = yearFilter === 'all' ? filtered.filter((p) => p.type !== 'preprint') : filtered
 
