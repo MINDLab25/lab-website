@@ -404,7 +404,6 @@ export const publications: Publication[] = [
       "Proactive agents can support group collaboration by surfacing useful information without waiting to be asked, but even relevant contributions can be disruptive if poorly timed. In this work, we isolate the timing question: given a fixed candidate contribution such as a clarification or relevant fact, when should an AI agent chime in? We introduce PITCH (Proactive Intervention Timing in CHat), to our knowledge the first benchmark with large-scale human judgments of proactive agent timing collected from participants in the same unscripted multi-party conversations they took part in. To collect high-quality judgments, we design a novel interface in which 2-4 people chat synchronously, author candidate AI contribution messages, place their own and others' contributions into the chat history, and then deliberate as a group about the best placement for each message. PITCH contains 384 candidate contributions and 1,091 judgments, each marking an ideal turn, an acceptable window, or that a contribution should not appear, from 89 participants engaged in 35 conversations. Evaluating 15 models across 28 configurations, we find that while models can place contributions well when given the entire conversation history, they systematically chime in too early when asked to decide live as the conversation unfolds: best-turn accuracy falls from 57.8% to 19.0%, with nearly half of placements occurring before every participant's acceptable window. In comparison, lay humans deciding live are more accurate (23.7% vs 19.0%), and fewer of their placements are premature (39.7% vs 46.4%). Model reasoning traces show that 93% of intervention justifications cite relevance, while almost none consider waiting. By providing a human-grounded benchmark, our work reveals gaps in agents' ability to integrate into group settings and points towards proactive agents that can reason explicitly about appropriate timing.",
     links: {
       pdf: "https://arxiv.org/pdf/2610.25896",
-      website: "https://ruotongw.github.io/PITCH-website/",
     },
     bibtex: `@misc{wang2026whenshouldaichimein,
       title={When Should AI Chime In? Benchmarking Timely Contribution of Proactive Agents in Multi-Party Chat},
@@ -433,7 +432,10 @@ export const publications: Publication[] = [
     year: 2027,
     type: "conference",
     abstract: "", // none yet — the Abstract button is hidden while this is empty
-    links: {},
+    links: {
+      website:
+        "https://www.wsdm-conference.org/2027/accepted-tutorials.html#tutorial-3",
+    },
     featured: true,
   },
 
