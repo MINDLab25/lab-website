@@ -67,7 +67,7 @@ export const researchAreas = [
     id: "trust-and-safety",
     title: "Trust and Safety",
     description:
-      "AI, especially generative AI, is increasingly used by millions to billions of people and is shaping high-stakes decisions, making trust and safety central concerns. We develop methods to evaluate these systems and make them more factually accurate, explainable, accountable, robust to manipulation, aligned with human values, and less biased or harmful across groups.",
+      "AI, especially generative AI, is increasingly used worldwide and shapes high-stakes decisions, making trust and safety essential. We develop methods to evaluate and improve AI systems’ factual accuracy, contextual grounding, auditability, and alignment with human values.",
     icon: "🛡️",
     memberIds: [
       "xinyi-zhou",
@@ -80,23 +80,23 @@ export const researchAreas = [
     id: "human-ai-collaboration",
     title: "Human–AI Collaboration",
     description:
-      "Human and artificial intelligence are complementary, each offering distinct strengths. We study these differences and develop tools and systems that enable humans and AI to work together synergistically.",
+      "Human and artificial intelligence have distinct yet complementary strengths. We study these differences and develop tools and systems that enable humans and AI to work synergistically.",
     icon: "🤝",
     memberIds: ["xinyi-zhou", "prabal-shrestha", "benjamin-lee-peterson"],
   },
-  // Hidden until the content doc has a description for it — uncomment to show the card.
-  // {
-  //   id: "ai-agents",
-  //   title: "AI agents",
-  //   description: "",
-  //   icon: "🤖",
-  //   memberIds: ["xinyi-zhou", "stephanie-grim", "tassen-raihan-trima"],
-  // },
+  {
+    id: "ai-agents",
+    title: "AI agents",
+    description:
+      "We study proactivity and memory in AI agents, exploring when agents should take initiative, what they should remember from past interactions, and how they should use that knowledge to guide future actions.",
+    icon: "🤖",
+    memberIds: ["xinyi-zhou", "stephanie-grim", "tassen-raihan-trima"],
+  },
   {
     id: "multimodality",
     title: "Multimodality",
     description:
-      "The web and the world are multimodal, spanning interconnected text, images, audio, and video. We extract actionable insights from these data, develop methods to learn from both content and relationships within and across modalities, and augment foundation models through effective multimodal retrieval.",
+      "The web and the world are multimodal, connecting text, images, audio, and video. We extract actionable insights from these data, develop methods to learn from content and relationships within and across modalities, and augment foundation models through multimodal retrieval.",
     icon: "🌐",
     memberIds: ["xinyi-zhou", "prabal-shrestha"],
   },
@@ -104,7 +104,7 @@ export const researchAreas = [
     id: "future-of-work-health-education",
     title: "Future of Work, Health, and Education",
     description:
-      "We develop use-inspired AI for high-stakes domains, with a special focus on improving workplaces, healthcare, and education.",
+      "We develop use-inspired AI to address challenges in the workplace, healthcare, and education.",
     icon: "🎯",
     memberIds: ["xinyi-zhou", "stephanie-grim", "rakeb-abraham-jebessa"],
   },
